@@ -1,0 +1,29 @@
+
+import streamlit as st
+import pandas as pd
+
+st.title("Analisador de Filmes")
+
+# Upload do arquivo CSV
+uploaded_file = st.file_uploader("Faça upload do seu arquivo filmes.csv", type=["csv"])
+
+if uploaded_file is not None:
+    # Ler o CSV
+    df = pd.read_csv(uploaded_file)
+   
+    # Exibir a tabela
+    st.dataframe(df)
+   
+    # Estatísticas básicas
+    st.write("Estatísticas básicas:")
+    st.write(df.describe())
+   
+    # Coluna derivada: Idade do Filme
+    df['Idade_do_Filme'] = 2025 - df['Ano']
+    st.write("Tabela com a coluna Idade_do_Filme:")
+    st.dataframe(df)
+   
+    # Gráfico de avaliação
+    st.bar_chart(df.set_index('Título')['Avaliação'])
+else:
+    st.write("Por favor, faça upload do arquivo filmes.csv para analisar.")
